@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ansible Automated Nginx Deployment</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2.5rem;
+      max-width: 540px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    h1 { color: #38bdf8; margin-top: 0; }
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: #064e3b;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    ul { line-height: 1.8; color: #cbd5e1; }
+    code { background: #0f172a; padding: 0.2rem 0.4rem; border-radius: 4px; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">STATUS: ACTIVE &amp; IDEMPOTENT</span>
+    <h1>Nginx Configured via Ansible</h1>
+    <p>This web server was automatically provisioned on AWS EC2 and configured using an idempotent Ansible playbook.</p>
+    <ul>
+      <li><strong>Target Host:</strong> <code>{{ inventory_hostname }}</code></li>
+      <li><strong>Public IP:</strong> <code>{{ ansible_host }}</code></li>
+      <li><strong>OS Distribution:</strong> <code>{{ ansible_distribution }} {{ ansible_distribution_version }}</code></li>
+      <li><strong>Web Root:</strong> <code>/var/www/html/index.html</code></li>
+    </ul>
+  </div>
+</body>
+</html>
